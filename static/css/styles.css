@@ -1,0 +1,410 @@
+/* =========================================================================
+   bolly — Clarify Shampoo landing page
+   Pixel-faithful recreation of the reference design, fully responsive (>=320px)
+   ========================================================================= */
+
+:root {
+  /* Colors — change here to re-theme the whole page */
+  --bg-top: #f2f1f6;
+  --bg-bottom: #e3e0ea;
+  --purple: #6c34d6;
+  --purple-bottle: #5c2fc9;
+  --purple-dark: #4a22ab;
+  --lime: #cff04b;
+  --ink: #141414;
+  --white: #ffffff;
+  --muted: #6b6675;
+
+  /* Layout */
+  --maxw: 1280px;
+  --pad-x: clamp(16px, 4vw, 56px);
+
+  /* Fonts */
+  --font-body: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  --font-display: "Anton", "Archivo Black", var(--font-body);
+  --font-brand: "Baloo 2", var(--font-body);
+  --font-serif: "Playfair Display", Georgia, serif;
+}
+
+/* ----------------------------- Reset ----------------------------------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background:
+    radial-gradient(120% 90% at 50% -10%, #ffffff 0%, rgba(255, 255, 255, 0) 42%),
+    linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  overflow-x: hidden; /* guard against any horizontal scroll */
+  line-height: 1.5;
+}
+
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; margin: 0; padding: 0; }
+button { font-family: inherit; cursor: pointer; }
+img, svg { display: block; max-width: 100%; }
+
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--pad-x);
+}
+
+/* ----------------------------- Header ---------------------------------- */
+.site-header {
+  position: relative;
+  z-index: 30;
+  padding-top: clamp(18px, 3vw, 34px);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  font-family: var(--font-brand);
+  font-weight: 800;
+  font-size: clamp(26px, 3vw, 34px);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  line-height: 1;
+}
+
+/* Center pill nav */
+.nav-pill {
+  background: var(--purple);
+  border-radius: 999px;
+  padding: 10px 12px;
+  box-shadow: 0 10px 24px -12px rgba(108, 52, 214, 0.7);
+}
+.nav-pill ul {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.6vw, 22px);
+}
+.nav-pill a {
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: background-color 0.18s ease;
+  white-space: nowrap;
+}
+.nav-pill a:hover { background: rgba(255, 255, 255, 0.16); }
+.nav-pill .plus {
+  display: inline-grid;
+  place-items: center;
+  width: 16px; height: 16px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Right actions */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.cart-label { font-size: 14px; font-weight: 500; }
+.cart-btn {
+  width: 46px; height: 46px;
+  border: none;
+  border-radius: 999px;
+  background: var(--lime);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 8px 18px -8px rgba(120, 150, 20, 0.65);
+}
+.cart-btn:hover { transform: translateY(-2px); }
+
+/* Hamburger (mobile only) */
+.nav-toggle {
+  display: none;
+  width: 46px; height: 46px;
+  border: none;
+  border-radius: 14px;
+  background: var(--ink);
+  padding: 0 12px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+.nav-toggle span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background: var(--white);
+  border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+.nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+/* ----------------------------- Hero ------------------------------------ */
+.hero {
+  position: relative;
+  padding-top: clamp(10px, 3vw, 30px);
+  padding-bottom: clamp(30px, 6vw, 70px);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(16px, 3vw, 40px);
+  min-height: min(72vh, 720px);
+}
+
+/* Left column */
+.hero-left { position: relative; z-index: 5; }
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin: 0 0 18px;
+}
+.eyebrow-pill {
+  background: var(--purple);
+  color: var(--white);
+  padding: 5px 12px;
+  border-radius: 999px;
+  letter-spacing: 0.1em;
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--ink);
+  font-size: clamp(56px, 11vw, 132px);
+  line-height: 0.88;
+  letter-spacing: 0.01em;
+  margin: 0;
+}
+
+/* Center column — bottle stage */
+.hero-center {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+.spotlight {
+  position: absolute;
+  top: -6%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(140%, 640px);
+  aspect-ratio: 1 / 1.15;
+  background: radial-gradient(
+    50% 50% at 50% 30%,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 255, 255, 0.5) 38%,
+    rgba(255, 255, 255, 0) 70%
+  );
+  filter: blur(4px);
+  pointer-events: none;
+  z-index: 0;
+}
+.bolly-bottle {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 460px;
+  aspect-ratio: 3 / 4;
+  touch-action: none; /* let the canvas own touch gestures for rotation */
+  cursor: grab;
+}
+.bolly-bottle:active { cursor: grabbing; }
+.bolly-bottle canvas { display: block; width: 100% !important; height: 100% !important; }
+
+.bottle-hint {
+  position: relative;
+  z-index: 2;
+  margin: 18px 0 0;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  opacity: 0.85;
+}
+
+/* CSS fallback bottle (shown only when WebGL is unavailable) */
+.bottle-fallback { display: none; }
+.no-webgl .bolly-bottle canvas { display: none; }
+.no-webgl .bottle-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+}
+.bottle-fallback__cap {
+  order: -1;
+  width: 34%;
+  height: 16%;
+  background: #f3f2f6;
+  border-radius: 12px 12px 6px 6px;
+  margin-bottom: -4px;
+  box-shadow: inset 0 -6px 12px rgba(0,0,0,0.08);
+}
+.bottle-fallback__body {
+  width: 74%;
+  height: 66%;
+  border-radius: 26px;
+  background: linear-gradient(120deg, var(--purple) 0%, var(--purple-bottle) 60%, var(--purple-dark) 100%);
+  display: grid;
+  place-items: center;
+  box-shadow: inset -18px 0 40px rgba(0,0,0,0.25), inset 18px 0 30px rgba(255,255,255,0.12);
+}
+.bottle-fallback__body span {
+  font-family: var(--font-brand);
+  font-weight: 800;
+  color: var(--white);
+  font-size: clamp(28px, 6vw, 52px);
+  transform: rotate(-8deg);
+}
+
+/* Right column */
+.hero-right {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+}
+.hero-lead {
+  font-size: clamp(18px, 1.7vw, 22px);
+  font-weight: 600;
+  line-height: 1.35;
+  max-width: 260px;
+  margin: 0;
+}
+.hero-lead em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+}
+.btn-explore {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--ink);
+  color: var(--white);
+  border-radius: 999px;
+  padding: 8px 8px 8px 24px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 14px 30px -16px rgba(0, 0, 0, 0.9);
+}
+.btn-explore:hover { transform: translateY(-2px); }
+.btn-explore__circle {
+  width: 40px; height: 40px;
+  border-radius: 999px;
+  background: var(--purple);
+  color: var(--white);
+  display: grid;
+  place-items: center;
+}
+
+/* =========================================================================
+   RESPONSIVE
+   ========================================================================= */
+
+/* Tablet / small laptop */
+@media (max-width: 1024px) {
+  .nav-pill a { padding: 8px 10px; }
+  .hero-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "left   right"
+      "center center";
+    align-items: start;
+    gap: clamp(16px, 3vw, 28px);
+  }
+  .hero-left { grid-area: left; }
+  .hero-right { grid-area: right; align-items: flex-end; text-align: right; }
+  .hero-right .hero-lead { max-width: 240px; }
+  .hero-center { grid-area: center; margin-top: 8px; }
+  .bolly-bottle { max-width: 380px; }
+}
+
+/* Mobile — collapse nav to a toggle, stack everything */
+@media (max-width: 720px) {
+  .nav-toggle { display: flex; }
+
+  .nav-pill {
+    position: absolute;
+    top: 72px;
+    left: var(--pad-x);
+    right: var(--pad-x);
+    padding: 10px;
+    border-radius: 20px;
+    display: none;
+  }
+  .nav-pill.open { display: block; }
+  .nav-pill ul { flex-direction: column; align-items: stretch; gap: 2px; }
+  .nav-pill a { justify-content: space-between; padding: 12px 16px; font-size: 15px; }
+
+  .cart-label { display: none; }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "left"
+      "center"
+      "right";
+    text-align: center;
+    gap: 8px;
+    min-height: 0;
+  }
+  .hero-left { grid-area: left; text-align: center; }
+  .eyebrow { margin-bottom: 12px; }
+  .hero-center { grid-area: center; }
+  .hero-right { grid-area: right; align-items: center; text-align: center; }
+  .hero-right .hero-lead { max-width: 320px; }
+  .bolly-bottle { max-width: 320px; }
+  .hero-title { font-size: clamp(52px, 20vw, 92px); }
+}
+
+/* Extra small — down to 320px */
+@media (max-width: 380px) {
+  :root { --pad-x: 16px; }
+  .brand { font-size: 24px; }
+  .cart-btn, .nav-toggle { width: 42px; height: 42px; }
+  .bolly-bottle { max-width: 240px; }
+  .hero-title { font-size: clamp(44px, 22vw, 68px); }
+  .btn-explore { padding-left: 18px; font-size: 12px; }
+}
+
+/* Respect reduced-motion (bottle auto-rotate handled in JS too) */
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto; }
+}

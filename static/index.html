@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>bolly — Clarify Shampoo</title>
+  <meta name="description" content="bolly Clarify Shampoo — from root to shine. Knock out flakes." />
+
+  <!-- Fonts (loaded from CDN at runtime — nothing stored locally) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Baloo+2:wght@600;700;800&family=Playfair+Display:ital@1&family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- ============ HEADER / NAV ============ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand" aria-label="bolly home">bolly</a>
+
+      <nav class="nav-pill" id="navPill" aria-label="Primary">
+        <ul>
+          <li><a href="#">Shop <span class="plus">+</span></a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="cart-label">Cart</span>
+        <button class="cart-btn" aria-label="Open cart">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M6 8h12l-1 11a2 2 0 0 1-2 1.8H9A2 2 0 0 1 7 19L6 8Z"
+              fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor"
+              stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navPill">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <main class="hero">
+    <div class="container hero-grid">
+      <!-- Left -->
+      <div class="hero-left">
+        <p class="eyebrow">
+          <span>From root</span>
+          <span class="eyebrow-pill">to shine</span>
+        </p>
+        <h1 class="hero-title">Knock<br />out<br />flakes</h1>
+      </div>
+
+      <!-- Center: interactive 3D bottle -->
+      <div class="hero-center">
+        <div class="spotlight" aria-hidden="true"></div>
+        <div class="bolly-bottle" data-height="520" role="img"
+             aria-label="Interactive 3D bolly Clarify Shampoo bottle. Drag to rotate.">
+          <!-- Three.js mounts here. Fallback shown if WebGL is unavailable. -->
+          <div class="bottle-fallback" aria-hidden="true">
+            <div class="bottle-fallback__body"><span>bolly</span></div>
+            <div class="bottle-fallback__cap"></div>
+          </div>
+        </div>
+        <p class="bottle-hint">Drag to rotate</p>
+      </div>
+
+      <!-- Right -->
+      <div class="hero-right">
+        <p class="hero-lead">
+          Journey in to the <em>wonderful</em> world of shampoo
+        </p>
+        <a href="#" class="btn-explore">
+          <span>Explore more</span>
+          <span class="btn-explore__circle" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16">
+              <path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- ============ SCRIPTS ============ -->
+  <!-- Import map lets us load Three.js + OrbitControls from CDN at runtime -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="js/bottle-3d.js"></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

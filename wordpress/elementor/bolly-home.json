@@ -1,0 +1,54 @@
+{
+  "content": [
+    {
+      "id": "b0110a1",
+      "elType": "section",
+      "settings": {
+        "layout": "full_width",
+        "gap": "no",
+        "content_width": {
+          "unit": "px",
+          "size": 1280
+        },
+        "padding": {
+          "unit": "px",
+          "top": "0",
+          "right": "0",
+          "bottom": "0",
+          "left": "0",
+          "isLinked": true
+        }
+      },
+      "elements": [
+        {
+          "id": "b0110c1",
+          "elType": "column",
+          "settings": {
+            "_column_size": 100,
+            "_inline_size": null
+          },
+          "elements": [
+            {
+              "id": "b0110w1",
+              "elType": "widget",
+              "widgetType": "html",
+              "settings": {
+                "html": "<header class=\"site-header\">\n  <div class=\"container header-inner\">\n    <a href=\"#\" class=\"brand\" aria-label=\"bolly home\">bolly</a>\n\n    <nav class=\"nav-pill\" id=\"navPill\" aria-label=\"Primary\">\n      <ul>\n        <li><a href=\"#\">Shop <span class=\"plus\">+</span></a></li>\n        <li><a href=\"#\">About</a></li>\n        <li><a href=\"#\">Blog</a></li>\n        <li><a href=\"#\">Contact</a></li>\n      </ul>\n    </nav>\n\n    <div class=\"nav-actions\">\n      <span class=\"cart-label\">Cart</span>\n      <button class=\"cart-btn\" aria-label=\"Open cart\">\n        <svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\">\n          <path d=\"M6 8h12l-1 11a2 2 0 0 1-2 1.8H9A2 2 0 0 1 7 19L6 8Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/>\n          <path d=\"M9 8V6.5a3 3 0 0 1 6 0V8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n        </svg>\n      </button>\n      <button class=\"nav-toggle\" id=\"navToggle\" aria-label=\"Toggle menu\" aria-expanded=\"false\" aria-controls=\"navPill\">\n        <span></span><span></span><span></span>\n      </button>\n    </div>\n  </div>\n</header>\n\n<main class=\"hero\">\n  <div class=\"container hero-grid\">\n    <div class=\"hero-left\">\n      <p class=\"eyebrow\">\n        <span>From root</span>\n        <span class=\"eyebrow-pill\">to shine</span>\n      </p>\n      <h1 class=\"hero-title\">Knock<br />out<br />flakes</h1>\n    </div>\n\n    <div class=\"hero-center\">\n      <div class=\"spotlight\" aria-hidden=\"true\"></div>\n      <div class=\"bolly-bottle\" data-height=\"520\" role=\"img\" aria-label=\"Interactive 3D bolly Clarify Shampoo bottle. Drag to rotate.\">\n        <div class=\"bottle-fallback\" aria-hidden=\"true\">\n          <div class=\"bottle-fallback__body\"><span>bolly</span></div>\n          <div class=\"bottle-fallback__cap\"></div>\n        </div>\n      </div>\n      <p class=\"bottle-hint\">Drag to rotate</p>\n    </div>\n\n    <div class=\"hero-right\">\n      <p class=\"hero-lead\">Journey in to the <em>wonderful</em> world of shampoo</p>\n      <a href=\"#\" class=\"btn-explore\">\n        <span>Explore more</span>\n        <span class=\"btn-explore__circle\" aria-hidden=\"true\">\n          <svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\">\n            <path d=\"M7 17 17 7M9 7h8v8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n          </svg>\n        </span>\n      </a>\n    </div>\n  </div>\n</main>\n\n<!-- Mobile nav toggle (the 3D bottle script is loaded by the plugin) -->\n<script>\n(function () {\n  var t = document.getElementById(\"navToggle\"), p = document.getElementById(\"navPill\");\n  if (!t || !p) return;\n  t.addEventListener(\"click\", function () {\n    var open = p.classList.toggle(\"open\");\n    t.setAttribute(\"aria-expanded\", open ? \"true\" : \"false\");\n  });\n  p.addEventListener(\"click\", function (e) {\n    if (e.target.closest(\"a\")) { p.classList.remove(\"open\"); t.setAttribute(\"aria-expanded\", \"false\"); }\n  });\n})();\n</script>\n"
+              },
+              "elements": []
+            }
+          ],
+          "isInner": false
+        }
+      ],
+      "isInner": false
+    }
+  ],
+  "page_settings": {
+    "template": "elementor_canvas",
+    "hide_title": "yes"
+  },
+  "version": "0.4",
+  "title": "Bolly Home",
+  "type": "page"
+}

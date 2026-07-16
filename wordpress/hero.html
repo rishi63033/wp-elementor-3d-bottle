@@ -1,0 +1,88 @@
+<!--
+  bolly landing page — markup for an Elementor "HTML" widget.
+
+  HOW TO USE
+  1. Activate the "Bolly 3D Bottle" plugin (wordpress/plugins/bolly-3d) — it loads the
+     fonts, CSS and the 3D bottle script.
+  2. Create a page → Edit with Elementor → set Page Layout to "Elementor Canvas"
+     (Page Settings ▸ gear icon) and hide the title.
+  3. Add a single full-width "HTML" widget and paste everything below.
+  The <div class="bolly-bottle"> is auto-initialised into the rotatable 3D bottle.
+-->
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#" class="brand" aria-label="bolly home">bolly</a>
+
+    <nav class="nav-pill" id="navPill" aria-label="Primary">
+      <ul>
+        <li><a href="#">Shop <span class="plus">+</span></a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <span class="cart-label">Cart</span>
+      <button class="cart-btn" aria-label="Open cart">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path d="M6 8h12l-1 11a2 2 0 0 1-2 1.8H9A2 2 0 0 1 7 19L6 8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navPill">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="hero">
+  <div class="container hero-grid">
+    <div class="hero-left">
+      <p class="eyebrow">
+        <span>From root</span>
+        <span class="eyebrow-pill">to shine</span>
+      </p>
+      <h1 class="hero-title">Knock<br />out<br />flakes</h1>
+    </div>
+
+    <div class="hero-center">
+      <div class="spotlight" aria-hidden="true"></div>
+      <div class="bolly-bottle" data-height="520" role="img" aria-label="Interactive 3D bolly Clarify Shampoo bottle. Drag to rotate.">
+        <div class="bottle-fallback" aria-hidden="true">
+          <div class="bottle-fallback__body"><span>bolly</span></div>
+          <div class="bottle-fallback__cap"></div>
+        </div>
+      </div>
+      <p class="bottle-hint">Drag to rotate</p>
+    </div>
+
+    <div class="hero-right">
+      <p class="hero-lead">Journey in to the <em>wonderful</em> world of shampoo</p>
+      <a href="#" class="btn-explore">
+        <span>Explore more</span>
+        <span class="btn-explore__circle" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16">
+            <path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </a>
+    </div>
+  </div>
+</main>
+
+<!-- Mobile nav toggle (the 3D bottle script is loaded by the plugin) -->
+<script>
+(function () {
+  var t = document.getElementById("navToggle"), p = document.getElementById("navPill");
+  if (!t || !p) return;
+  t.addEventListener("click", function () {
+    var open = p.classList.toggle("open");
+    t.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  p.addEventListener("click", function (e) {
+    if (e.target.closest("a")) { p.classList.remove("open"); t.setAttribute("aria-expanded", "false"); }
+  });
+})();
+</script>
